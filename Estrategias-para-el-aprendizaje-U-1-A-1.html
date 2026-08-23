@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estrategias de Aprendizaje · Psicología UJED</title>
+    <!-- Google Fonts para un estilo académico moderno -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f7fc;
+            font-family: 'Inter', sans-serif;
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Contenedor principal con efecto de elevación */
+        .ujed-card {
+            max-width: 1200px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 20, 30, 0.25), 0 8px 24px -6px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(2px);
+        }
+
+        /* Encabezado institucional */
+        .header-ujed {
+            background: linear-gradient(145deg, #0b2a4a 0%, #1a3f62 100%);
+            padding: 2rem 2.5rem 1.8rem 2.5rem;
+            border-bottom: 4px solid #d4a53a;
+        }
+
+        .header-ujed h1 {
+            color: white;
+            font-weight: 600;
+            font-size: 2.2rem;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.3rem;
+            line-height: 1.2;
+        }
+
+        .header-ujed .subhead {
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+            font-size: 1.05rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1rem;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .header-ujed .subhead strong {
+            color: #ffd966;
+            font-weight: 600;
+        }
+
+        .badge-ujed {
+            background: #d4a53a;
+            color: #0b2a4a;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            display: inline-block;
+        }
+
+        /* Cuerpo principal */
+        .main-content {
+            padding: 2.5rem;
+        }
+
+        /* Introducción / objetivo */
+        .intro-box {
+            background: #f0f5fe;
+            border-left: 6px solid #1a3f62;
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .intro-box p {
+            font-size: 1.1rem;
+            color: #1e2f3f;
+            font-weight: 500;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .intro-box .highlight {
+            background: #d4a53a20;
+            color: #0b2a4a;
+            font-weight: 600;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            border: 1px solid #d4a53a40;
+            white-space: nowrap;
+        }
+
+        /* Tabla / grid de estrategias */
+        .estrategias-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            margin: 2rem 0 1.5rem 0;
+        }
+
+        .estrategia-item {
+            background: #ffffff;
+            border-radius: 18px;
+            border: 1px solid #e9edf3;
+            box-shadow: 0 4px 8px rgba(0, 20, 30, 0.02);
+            transition: transform 0.15s ease, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .estrategia-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -10px rgba(26, 63, 98, 0.12);
+            border-color: #cbd7e6;
+        }
+
+        .estrategia-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 1.8rem;
+            background: #fafcff;
+            border-bottom: 1px solid #eef2f8;
+        }
+
+        .numero-estrategia {
+            background: #0b2a4a;
+            color: white;
+            width: 2.4rem;
+            height: 2.4rem;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .estrategia-nombre {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #0b2a4a;
+            letter-spacing: -0.01em;
+        }
+
+        .estrategia-descripcion {
+            padding: 1.2rem 1.8rem 1.5rem 1.8rem;
+            color: #1f3448;
+            font-size: 0.98rem;
+            line-height: 1.6;
+            background: #ffffff;
+        }
+
+        .estrategia-descripcion strong {
+            color: #1a3f62;
+            font-weight: 600;
+        }
+
+        .estrategia-descripcion .badge-estilo {
+            display: inline-block;
+            background: #e9edf3;
+            border-radius: 30px;
+            padding: 0.1rem 0.9rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1a3f62;
+            letter-spacing: 0.02em;
+            margin-top: 0.3rem;
+        }
+
+        /* separador sutil */
+        .separador {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 2.2rem 0 1.8rem 0;
+        }
+
+        .separador-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, #d4a53a60, transparent);
+        }
+
+        .separador-texto {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1a3f62;
+            background: #f4f7fc;
+            padding: 0.2rem 1.2rem;
+            border-radius: 60px;
+            border: 1px solid #d4a53a30;
+            white-space: nowrap;
+        }
+
+        /* Pie de nota: reflexión final */
+        .footer-nota {
+            background: #f4f9ff;
+            border-radius: 20px;
+            padding: 1.2rem 2rem;
+            margin-top: 2.2rem;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.5rem;
+            border: 1px solid #dde6f0;
+        }
+
+        .footer-nota .icono-ujed {
+            background: #0b2a4a;
+            color: white;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .footer-nota p {
+            margin: 0;
+            color: #152b3d;
+            font-weight: 450;
+            line-height: 1.5;
+            font-size: 0.98rem;
+        }
+
+        .footer-nota strong {
+            color: #0b2a4a;
+        }
+
+        /* Responsive */
+        @media (min-width: 720px) {
+            .estrategias-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .estrategias-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .estrategia-item:nth-child(5) {
+                grid-column: 1 / 2;
+            }
+            .estrategia-item:nth-child(6) {
+                grid-column: 2 / 3;
+            }
+            /* forzamos que el item 5 y 6 se vean alineados */
+        }
+
+        @media (max-width: 600px) {
+            .header-ujed {
+                padding: 1.5rem;
+            }
+            .header-ujed h1 {
+                font-size: 1.6rem;
+            }
+            .main-content {
+                padding: 1.5rem;
+            }
+            .intro-box {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.7rem;
+                padding: 1.2rem;
+            }
+            .intro-box .highlight {
+                white-space: normal;
+            }
+            .estrategia-header {
+                padding: 0.9rem 1.2rem;
+            }
+            .estrategia-descripcion {
+                padding: 1rem 1.2rem 1.2rem 1.2rem;
+            }
+            .footer-nota {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* pequeño detalle: viñeta para estilos */
+        .lista-estilos {
+            list-style: none;
+            padding: 0;
+            margin: 0.6rem 0 0 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.8rem;
+        }
+
+        .lista-estilos li {
+            background: #eaf0f8;
+            padding: 0.1rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #0b2a4a;
+        }
+
+        /* Enlace simbólico */
+        .link-ujed {
+            color: #0b2a4a;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid #d4a53a;
+            padding-bottom: 1px;
+        }
+
+        .link-ujed:hover {
+            color: #d4a53a;
+        }
+    </style>
+</head>
+<body>
+<div class="ujed-card">
+
+    <!-- Encabezado institucional -->
+    <div class="header-ujed">
+        <h1>🧠 Estrategias de Aprendizaje</h1>
+        <div class="subhead">
+            <span><strong>Facultad de Psicología</strong> · Universidad Juárez del Estado de Durango</span>
+            <span class="badge-ujed">Educación virtual</span>
+            <span style="margin-left: auto; opacity: 0.8; font-size: 0.9rem;">📘 Licenciatura</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+
+        <!-- Bloque introductorio -->
+        <div class="intro-box">
+            <p>
+                <span style="font-weight: 600;">🎯 Para lograr el objetivo de la actividad</span>, el alumno desarrollará y aplicará las siguientes estrategias de aprendizaje:
+            </p>
+            <span class="highlight">🔍 Liderazgo · Sopa de letras + Presentación</span>
+        </div>
+
+        <!-- Grid de estrategias (6) -->
+        <div class="estrategias-grid">
+
+            <!-- 1. Exploración y Búsqueda Dirigida -->
+            <div class="estrategia-item">
+                <div class="estrategia-header">
+                    <span class="numero-estrategia">1</span>
+                    <span class="estrategia-nombre">Exploración y Búsqueda Dirigida</span>
+                </div>
+                <div class="estrategia-descripcion">
+                    <strong>¿Cómo se aplica?</strong> El alumno explora los recursos proporcionados (sopa de letras y presentación) para localizar y extraer información específica y relevante sobre el tema del liderazgo.
+                    <div class="badge-estilo">🔎 Recursos: sopa de letras + presentación</div>
+                </div>
+            </div>
+
+            <!-- 2. Organización de la Información -->
+            <div class="estrategia-item">
+                <div class="estrategia-header">
+                    <span class="numero-estrategia">2</span>
+                    <span class="estrategia-nombre">Organización de la Información</span>
+                </div>
+                <div class="estrategia-descripcion">
+                    <strong>¿Cómo se aplica?</strong> Consiste en estructurar y clasificar los datos encontrados. El alumno elabora una lista de las características de la sopa de letras y, posteriormente, las agrupa o asocia a los diferentes estilos de liderazgo de la presentación.
+                    <ul class="lista-estilos">
+                        <li>Clasificar</li>
+                        <li>Agrupar por estilo</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 3. Elaboración y Síntesis -->
+            <div class="estrategia-item">
+                <div class="estrategia-header">
+                    <span class="numero-estrategia">3</span>
+                    <span class="estrategia-nombre">Elaboración y Síntesis</span>
+                </div>
+                <div class="estrategia-descripcion">
+                    <strong>¿Cómo se aplica?</strong> Implica construir un nuevo significado a partir de la información. El alumno integra la información de ambas fuentes en un resumen reflexivo, conectando las características con los estilos de liderazgo.
+                    <div class="badge-estilo">📝 Resumen reflexivo</div>
+                </div>
+            </div>
+
+            <!-- 4. Análisis y Comparación -->
+            <div class="estrategia-item">
+                <div class="estrategia-header">
+                    <span class="numero-estrategia">4</span>
+                    <span class="estrategia-nombre">Análisis y Comparación</span>
+                </div>
+                <div class="estrategia-descripcion">
+                    <strong>¿Cómo se aplica?</strong> El alumno compara y contrasta los cuatro estilos de liderazgo (autoritario, paternalista, consultivo y democrático), identificando sus diferencias clave, ventajas y desventajas en el contexto organizacional.
+                    <ul class="lista-estilos">
+                        <li>Autoritario</li>
+                        <li>Paternalista</li>
+                        <li>Consultivo</li>
+                        <li>Democrático</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 5. Reflexión Crítica y Metacognición -->
+            <div class="estrategia-item">
+                <div class="estrategia-header">
+                    <span class="numero-estrategia">5</span>
+                    <span class="estrategia-nombre">Reflexión Crítica y Metacognición</span>
+                </div>
+                <div class="estrategia-descripcion">
+                    <strong>¿Cómo se aplica?</strong> El alumno no solo describe, sino que evalúa y cuestiona la información. Reflexiona sobre la efectividad de cada estilo, relaciona las características con su propia persona y se pregunta sobre su propio potencial de liderazgo.
+                    <div class="badge-estilo">🧘 Evaluación personal</div>
+                </div>
+            </div>
+
+            <!-- 6. Representación de la Información (implícita) -->
+            <div class="estrategia-item">
+                <div class="estrategia-header">
+                    <span class="numero-estrategia">6</span>
+                    <span class="estrategia-nombre">Representación de la Información</span>
+                </div>
+                <div class="estrategia-descripcion">
+                    <strong>¿Cómo se aplica? (implícita)</strong> Aunque no es una entrega gráfica, el proceso mental de clasificar las características (de la sopa de letras) en las categorías de los estilos de liderazgo es un ejercicio de representación y categorización del conocimiento.
+                    <div class="badge-estilo">🧩 Categorización mental</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Separador con nota de síntesis -->
+        <div class="separador">
+            <span class="separador-line"></span>
+            <span class="separador-texto">🔗 integración de fuentes</span>
+            <span class="separador-line"></span>
+        </div>
+
+        <!-- Pie: recordatorio de entrega y reflexión final -->
+        <div class="footer-nota">
+            <div class="icono-ujed">📌</div>
+            <p>
+                <strong>📎 Aplicación práctica:</strong> El alumno pondrá en práctica estas estrategias de manera secuencial, desde la exploración hasta la reflexión crítica, para construir un análisis integral del liderazgo.  
+                <span style="display: inline-block; background: #d4a53a20; padding: 0.2rem 1rem; border-radius: 40px; margin-left: 0.6rem; font-size: 0.85rem; border: 1px solid #d4a53a40;">🎓 UJED · Psicología</span>
+            </p>
+        </div>
+
+        <!-- Pequeño crédito institucional (opcional) -->
+        <div style="margin-top: 1.8rem; font-size: 0.8rem; color: #5d7388; text-align: center; border-top: 1px solid #e9edf3; padding-top: 1.2rem;">
+            <span>Facultad de Psicología · Universidad Juárez del Estado de Durango · <span style="font-weight: 500;">Educación virtual</span></span>
+        </div>
+
+    </div>
+    <!-- fin main-content -->
+</div>
+<!-- fin ujed-card -->
+</body>
+</html>
